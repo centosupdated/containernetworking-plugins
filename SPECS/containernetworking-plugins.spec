@@ -29,12 +29,12 @@
 # https://github.com/containernetworking/plugins
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          dd8ff8a5cf537dcfc705e14a1465f82817869bf9
+%global commit          72b62babeeb3d7b25c9809ea9eb9fc9c02cc0f71
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           containernetworking-plugins
-Version:        0.7.0
-Release:        101%{?dist}
+Version:        0.7.1
+Release:        1%{?dist}
 Summary:        Some CNI network plugins, maintained by the containernetworking team.
 License:        ASL 2.0
 URL:            https://%{provider_prefix}
@@ -257,6 +257,9 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %endif
 
 %changelog
+* Mon Jul 23 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.7.1-1
+- rebase
+
 * Thu May 10 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.7.0-101
 - rebase
 - patches already upstream, removed
