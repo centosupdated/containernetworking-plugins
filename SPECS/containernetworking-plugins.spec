@@ -18,12 +18,12 @@
 # https://github.com/containernetworking/plugins
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          9ebe139e77e82afb122e335328007bca86905ae4
+%global commit          a62711a5da7a2dc2eb93eac47e103738ad923fd6
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 Name:           containernetworking-plugins
-Version:        0.7.4
-Release:        1%{?dist}
+Version:        0.7.5
+Release:        2%{?dist}
 Summary:        Some CNI network plugins, maintained by the containernetworking team.
 License:        ASL 2.0
 URL:            https://%{provider_prefix}
@@ -120,6 +120,9 @@ install -p -m 0755 bin/* %{buildroot}/%{_libexecdir}/cni
 %{_libexecdir}/cni/*
 
 %changelog
+* Wed Mar 27 2019 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.7.5-2
+- rebase
+
 * Mon Jan 07 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.7.4-1
 - Resolves: #1664009 - bump to v0.7.4
 - remove unused devel and unit-test* packages
