@@ -18,17 +18,17 @@
 # https://github.com/containernetworking/plugins
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path     %{provider_prefix}
-%global commit          a62711a5da7a2dc2eb93eac47e103738ad923fd6
+%global commit          fe60fcddb897079746ec1523fd1837ab05b1e689
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
-Name:           containernetworking-plugins
-Version:        0.7.5
-Release:        2%{?dist}
-Summary:        Some CNI network plugins, maintained by the containernetworking team.
-License:        ASL 2.0
-URL:            https://%{provider_prefix}
-Source0:        https://%{provider_prefix}/archive/%{commit}/%{repo}-%{shortcommit}.tar.gz
-ExclusiveArch:  aarch64 %{arm} ppc64le s390x x86_64
+Name: containernetworking-plugins
+Version: 0.8.1
+Release: 1%{?dist}
+Summary: CNI network plugins
+License: ASL 2.0
+URL: https://%{provider_prefix}
+Source0: https://%{provider_prefix}/archive/%{commit}/%{repo}-%{shortcommit}.tar.gz
+ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64
 
 %if 0%{?fedora} || 0%{?centos}
 BuildRequires: %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
@@ -50,6 +50,7 @@ when the container is deleted.
 
 %prep
 %autosetup -Sgit -n %{repo}-%{commit}
+rm -rf plugins/main/windows
 
 %build
 export ORG_PATH="%{provider}.%{provider_tld}/%{project}"
@@ -66,11 +67,11 @@ mkdir -p $(pwd)/bin
 echo "Building plugins"
 export PLUGINS="plugins/meta/* plugins/main/* plugins/ipam/* plugins/sample"
 for d in $PLUGINS; do
-   if [ -d "$d" ]; then
-      plugin="$(basename "$d")"
-      echo "  $plugin"
-      %gobuild -o "${PWD}/bin/$plugin" "$@" "$REPO_PATH"/$d
-   fi
+        if [ -d "$d" ]; then
+                plugin="$(basename "$d")"
+                echo "  $plugin"
+                %gobuild -o "${PWD}/bin/$plugin" "$@" "$REPO_PATH"/$d
+        fi
 done
 
 %install
@@ -120,6 +121,12 @@ install -p -m 0755 bin/* %{buildroot}/%{_libexecdir}/cni
 %{_libexecdir}/cni/*
 
 %changelog
+* Fri Jun 07 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.8.1-1
+- Resolves: #1717915 - bump to v0.8.1
+
+* Tue May 14 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.8.0-1
+- Resolves: #1709630 - rebase to v0.8.0
+
 * Wed Mar 27 2019 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.7.5-2
 - rebase
 
