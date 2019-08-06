@@ -23,14 +23,14 @@
 
 Name: containernetworking-plugins
 Version: 0.8.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: CNI network plugins
 License: ASL 2.0
 URL: https://%{provider_prefix}
 Source0: https://%{provider_prefix}/archive/%{commit}/%{repo}-%{shortcommit}.tar.gz
-ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64 %{ix86}
+ExclusiveArch: aarch64 %{arm} ppc64le s390x x86_64
 
-%if 0%{?fedora}
+%if 0%{?fedora} || 0%{?centos}
 BuildRequires: %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
 %else
 BuildRequires: go-toolset-1.10
@@ -121,6 +121,9 @@ install -p -m 0755 bin/* %{buildroot}/%{_libexecdir}/cni
 %{_libexecdir}/cni/*
 
 %changelog
+* Fri Aug 02 2019 Jindrich Novy <jnovy@redhat.com> - 0.8.1-2
+- use 0.8.1 release for RHEL 7.7
+
 * Fri Jun 07 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.8.1-1
 - Resolves: #1717915 - bump to v0.8.1
 
