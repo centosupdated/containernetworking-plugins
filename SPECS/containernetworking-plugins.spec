@@ -8,9 +8,11 @@
 %global debug_package   %{nil}
 %endif
 
+%if ! 0%{?gobuild:1}
 %define gobuild(o:) \
-go build -buildmode pie -compiler gc -tags="rpm_crashtraceback no_openssl ${BUILDTAGS:-}" -ldflags "${LDFLAGS:-} -compressdwarf=false -B 0x$(head -c20 /dev/urandom|od -An -tx1|tr -d ' \\n') -extldflags '%__global_ldflags'" -a -v -x %{?**};
+go build -buildmode pie -compiler gc -tags="rpm_crashtraceback ${BUILDTAGS:-}" -ldflags "${LDFLAGS:-} -compressdwarf=false -B 0x$(head -c20 /dev/urandom|od -An -tx1|tr -d ' \\n') -extldflags '%__global_ldflags'" -a -v -x %{?**};
 %define gotest(o:) go test
+%endif
 
 %global provider github
 %global provider_tld com
@@ -19,16 +21,19 @@ go build -buildmode pie -compiler gc -tags="rpm_crashtraceback no_openssl ${BUIL
 # https://github.com/containernetworking/plugins
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path %{provider_prefix}
-%global commit 9ebe139e77e82afb122e335328007bca86905ae4
+%global commit fe60fcddb897079746ec1523fd1837ab05b1e689
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name: containernetworking-plugins
-Version: 0.7.4
-Release: 3.git%{shortcommit}%{?dist}
-Summary: Some CNI network plugins, maintained by the containernetworking team.
+Version: 0.8.1
+Release: 2%{?dist}
+Summary: CNI network plugins
 License: ASL 2.0
 URL: https://%{provider_prefix}
 Source0: https://%{provider_prefix}/archive/%{commit}/%{repo}-%{shortcommit}.tar.gz
+# https://github.com/coreos/go-iptables/pull/62/commits/a5f18ede385f8f348d876635c8483640d6446d65
+# resolves https://bugzilla.redhat.com/show_bug.cgi?id=1627561
+Patch0: remove-existsErr-workaround.patch
 ExcludeArch: ppc64 i686
 # If go_compiler is not set to 1, there is no virtual provide. Use golang instead.
 BuildRequires: %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
@@ -44,7 +49,8 @@ only with network connectivity of containers and removing allocated resources
 when the container is deleted.
 
 %prep
-%autosetup -Sgit -n %{repo}-%{commit}
+%autosetup -n %{repo}-%{commit} -p1
+rm -rf plugins/main/windows
 
 %build
 export ORG_PATH="%{provider}.%{provider_tld}/%{project}"
@@ -118,6 +124,18 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %{_libexecdir}/cni/*
 
 %changelog
+* Thu Aug 01 2019 Jindrich Novy <jnovy@redhat.com> - 0.8.1-2
+- backport https://github.com/coreos/go-iptables/pull/62
+  from Michael Cambria
+- Resolves: #1627561
+
+* Thu Jun 13 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.8.1-1
+- Resolves: #1720319 - bump to v0.8.1
+
+* Sat Jun 01 2019 Lokesh Mandvekar <lsm5@redhat.com> - 0.7.5-1
+- Resolves: #1616063
+- bump to v0.7.5
+
 * Tue Dec 18 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.7.4-3.git9ebe139
 - re-enable debuginfo
 
