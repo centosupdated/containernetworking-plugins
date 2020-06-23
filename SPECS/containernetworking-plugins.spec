@@ -25,11 +25,14 @@ scl enable go-toolset-1.12 -- go build -buildmode pie -compiler gc -tags="rpm_cr
 
 Name: containernetworking-plugins
 Version: 0.8.3
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: CNI network plugins
 License: ASL 2.0
 URL: https://%{provider_prefix}
 Source0: https://%{provider_prefix}/archive/%{commit}/%{repo}-%{shortcommit}.tar.gz
+# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1833220
+# patch:       https://github.com/containernetworking/plugins/pull/484.patch
+Patch0: containernetworking-plugins-1833220.patch
 ExcludeArch: %{ix86} s390 ppc ppc64
 BuildRequires: go-toolset-1.12
 BuildRequires: git
@@ -120,6 +123,10 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %{_libexecdir}/cni/*
 
 %changelog
+* Mon Jun 01 2020 Jindrich Novy <jnovy@redhat.com> - 0.8.3-3
+- fix "CVE-2020-10749 containernetworking/plugins: IPv6 router advertisements allow for MitM attacks on IPv4 clusters"
+- Resolves: #1842334
+
 * Thu Dec 12 2019 Jindrich Novy <jnovy@redhat.com> - 0.8.3-2
 - build with no_openssl
 
