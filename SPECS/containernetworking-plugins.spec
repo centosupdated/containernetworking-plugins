@@ -33,7 +33,7 @@ Source0: https://%{provider_prefix}/archive/%{commit}/%{repo}-%{shortcommit}.tar
 # related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1833220
 # patch:       https://github.com/containernetworking/plugins/pull/484.patch
 Patch0: containernetworking-plugins-1833220.patch
-ExcludeArch: %{ix86} s390 ppc ppc64
+ExcludeArch: s390 ppc ppc64
 BuildRequires: go-toolset-1.12
 BuildRequires: git
 BuildRequires: go-md2man
