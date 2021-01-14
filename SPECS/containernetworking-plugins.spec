@@ -121,19 +121,19 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %changelog
 * Thu Dec 10 2020 Jindrich Novy <jnovy@redhat.com> - 0.9.0-1
 - update to https://github.com/containernetworking/plugins/releases/tag/v0.9.0
-- Related: #1888571
+- Related: #1883490
 
 * Tue Dec 08 2020 Jindrich Novy <jnovy@redhat.com> - 0.8.7-3
 - use ExcludeArch: i686 again as the go_arches macro is broken
-- Related: #1888571
+- Related: #1883490
 
 * Thu Nov 05 2020 Jindrich Novy <jnovy@redhat.com> - 0.8.7-2
 - attempt to fix linker error with golang-1.15
-- Related: #1888571
+- Related: #1883490
 
-* Thu Oct 22 2020 Jindrich Novy <jnovy@redhat.com> - 0.8.7-1
-- synchronize with stream-container-tools-rhel8-rhel-8.4.0
-- Related: #1888571
+* Wed Oct 21 2020 Jindrich Novy <jnovy@redhat.com> - 0.8.7-1
+- synchronize with stream-container-tools-rhel8
+- Related: #1883490
 
 * Tue Aug 11 2020 Jindrich Novy <jnovy@redhat.com> - 0.8.6-2
 - propagate proper CFLAGS to CGO_CFLAGS to assure code hardening and optimization
