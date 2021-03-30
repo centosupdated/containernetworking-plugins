@@ -118,9 +118,9 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %{_libexecdir}/cni/*
 
 %changelog
-* Tue Nov 26 2019 Jindrich Novy <jnovy@redhat.com> - 0.7.4-4.git9ebe139
-- rebuild because of CVE-2019-9512 and CVE-2019-9514
-- Resolves: #1766315, #1766214
+* Fri Jun 26 2020 Jindrich Novy <jnovy@redhat.com> - 0.7.4-4.git9ebe139
+- bump release to preserve upgrade path
+- Related: #1821193
 
 * Tue Dec 18 2018 Frantisek Kluknavsky <fkluknav@redhat.com> - 0.7.4-3.git9ebe139
 - re-enable debuginfo
