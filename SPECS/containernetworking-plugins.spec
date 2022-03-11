@@ -17,21 +17,21 @@ go build -buildmode pie -compiler gc -tags="rpm_crashtraceback no_openssl ${BUIL
 %global provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %global import_path %{provider_prefix}
 
+Epoch: 1
 Name: containernetworking-plugins
-Version: 1.0.1
+Version: 1.1.1
 Release: 1%{?dist}
 Summary: CNI network plugins
 License: ASL 2.0
 URL: https://%{provider_prefix}
 Source0: https://%{provider_prefix}/archive/v%{version}.tar.gz
 # https://fedoraproject.org/wiki/PackagingDrafts/Go#Go_Language_Architectures
-#ExclusiveArch: %%{go_arches}
-# still use arch exclude as the macro above still refers %%{ix86} in RHEL8.4:
-# https://bugzilla.redhat.com/show_bug.cgi?id=1905383
-ExcludeArch: %{ix86}
-BuildRequires: golang >= 1.12.12-4
+ExclusiveArch: %{go_arches}
+BuildRequires: golang >= 1.16.6
 BuildRequires: git
 BuildRequires: go-md2man
+BuildRequires: systemd-devel
+Requires: systemd
 Provides: containernetworking-cni = %{version}-%{release}
 
 %description
@@ -72,6 +72,10 @@ done
 %install
 install -d -p %{buildroot}%{_libexecdir}/cni/
 install -p -m 0755 bin/* %{buildroot}/%{_libexecdir}/cni
+
+install -dp %{buildroot}%{_unitdir}
+install -p plugins/ipam/dhcp/systemd/cni-dhcp.service %{buildroot}%{_unitdir}
+install -p plugins/ipam/dhcp/systemd/cni-dhcp.socket %{buildroot}%{_unitdir}
 
 %check
 %if 0%{?with_check}
@@ -117,8 +121,26 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %doc *.md
 %dir %{_libexecdir}/cni
 %{_libexecdir}/cni/*
+%{_unitdir}/cni-dhcp.service
+%{_unitdir}/cni-dhcp.socket
 
 %changelog
+* Thu Mar 10 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.1-1
+- update to https://github.com/containernetworking/plugins/releases/tag/v1.1.1
+- Related: #2061390
+
+* Mon Mar 07 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.0-1
+- update to https://github.com/containernetworking/plugins/releases/tag/v1.1.0
+- Related: #2061390
+
+* Mon Feb 28 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.0.1-2
+- revert back to https://github.com/containernetworking/plugins/releases/tag/v1.0.1
+- Related: #2001445
+
+* Mon Feb 28 2022 Jindrich Novy <jnovy@redhat.com> - 1.1.0-1
+- update to https://github.com/containernetworking/plugins/releases/tag/v1.1.0
+- Related: #2001445
+
 * Fri Sep 10 2021 Jindrich Novy <jnovy@redhat.com> - 1.0.1-1
 - update to https://github.com/containernetworking/plugins/releases/tag/v1.0.1
 - Related: #2001445
