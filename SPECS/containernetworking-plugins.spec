@@ -18,7 +18,7 @@ go build -buildmode pie -compiler gc -tags="rpm_crashtraceback no_openssl ${BUIL
 %global import_path %{provider_prefix}
 
 Name: containernetworking-plugins
-Version: 1.0.0
+Version: 1.0.1
 Release: 1%{?dist}
 Summary: CNI network plugins
 License: ASL 2.0
@@ -119,6 +119,10 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %{_libexecdir}/cni/*
 
 %changelog
+* Fri Sep 10 2021 Jindrich Novy <jnovy@redhat.com> - 1.0.1-1
+- update to https://github.com/containernetworking/plugins/releases/tag/v1.0.1
+- Related: #2001445
+
 * Thu Aug 12 2021 Jindrich Novy <jnovy@redhat.com> - 1.0.0-1
 - update to https://github.com/containernetworking/plugins/releases/tag/v1.0.0
 - Related: #1934415
