@@ -125,22 +125,28 @@ export GOPATH=%{buildroot}/%{gopath}:$(pwd)/vendor:%{gopath}
 %{_unitdir}/cni-dhcp.socket
 
 %changelog
-* Tue Jun 07 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.1-3
+* Wed May 11 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.1-3
 - BuildRequires: /usr/bin/go-md2man
 - Related: #2061390
 
-* Wed Apr 20 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.1-2
+* Fri Apr 08 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.1-2
 - bump golang BR to 1.17.7
 - Related: #2061390
 
 * Thu Mar 10 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.1-1
 - update to https://github.com/containernetworking/plugins/releases/tag/v1.1.1
+- Related: #2061390
 
 * Mon Mar 07 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.1.0-1
 - update to https://github.com/containernetworking/plugins/releases/tag/v1.1.0
+- Related: #2061390
 
-* Mon Mar 07 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.0.1-2
+* Mon Feb 28 2022 Jindrich Novy <jnovy@redhat.com> - 1:1.0.1-2
 - revert back to https://github.com/containernetworking/plugins/releases/tag/v1.0.1
+- Related: #2001445
+
+* Mon Feb 28 2022 Jindrich Novy <jnovy@redhat.com> - 1.1.0-1
+- update to https://github.com/containernetworking/plugins/releases/tag/v1.1.0
 - Related: #2001445
 
 * Fri Sep 10 2021 Jindrich Novy <jnovy@redhat.com> - 1.0.1-1
